@@ -29,7 +29,7 @@ My [Active Directory Home Lab](https://github.com/malik-labs/ActiveDirectoryLab)
 | **Domain** | `adminmaliklabs.onmicrosoft.com` |
 | **Licence** | Microsoft 365 Business Premium, 25 licences (trial) |
 | **Users** | Admin account plus three cloud-only test users: Nina Patel, Tom Reed and Leah Grant |
-| **Device** | CLOUD01: Windows 11 Enterprise VM with a virtual TPM, on VMware NAT for internet access |
+| **Device** | CLOUD01: Windows 11 Enterprise VM with a virtual TPM, on VMware NAT for internet access. Entra joined and managed by Intune, primary user Leah Grant |
 | **Link to on-prem AD** | Not connected yet (Entra Connect is a next step) |
 
 <h2>Build Steps</h2>
@@ -37,7 +37,7 @@ My [Active Directory Home Lab](https://github.com/malik-labs/ActiveDirectoryLab)
 1. [Tenant and users](#part-1-tenant-and-users) (Steps 1–4)
 2. [Sign-in and enrolment settings](#part-2-sign-in-and-enrolment-settings) (Steps 5–7)
 3. [The Windows 11 device: Entra join and Intune enrolment](#part-3-the-windows-11-device-cloud01) (Steps 8–10)
-4. Compliance policy: non-compliant to compliant *(being written up)*
+4. [Compliance policy: non-compliant to compliant](#part-4-compliance-policy) (Steps 11–14)
 
 ---
 
@@ -150,6 +150,46 @@ I signed in as **Leah Grant**, and Windows asked me to confirm the organisation 
 </p>
 
 After **Join** and **Done**, Access work or school shows the PC is **connected to Malik Labs's Entra ID** (boxed).
+
+### Step 10: Check the device is joined and managed
+
+<p align="center">
+<img src="images/M365-14-entra-device-joined.png" alt="Entra Devices: CLOUD01, join type Microsoft Entra joined, MDM Microsoft Intune, compliant Yes"/>
+</p>
+
+In Entra › Devices, CLOUD01 shows join type **Microsoft Entra joined (1)** and MDM **Microsoft Intune (2)**. I didn't enrol it in Intune separately: the automatic enrolment from Step 7 did it as part of the join.
+
+<p align="center">
+<img src="images/M365-15-intune-device-list.png" alt="Intune All devices: CLOUD01 managed by Intune, Corporate, Compliant"/>
+</p>
+
+Intune › Devices › All devices lists CLOUD01 as **managed by Intune, corporate-owned and compliant** (boxed), with Leah as the primary user. It is compliant at this point because only Intune's built-in default compliance policy applies to it.
+
+---
+
+## Part 4: Compliance policy
+
+### Step 11: Create a policy designed to fail
+
+<p align="center">
+<img src="images/M365-16-compliance-policy-review.png" alt="Intune Windows compliance policy review: Win-Compliance-Baseline, minimum OS version 10.0.30000.0, assigned to All devices"/>
+</p>
+
+Intune › Devices › Compliance › **Create policy** (Windows 10 and later). The policy, **Win-Compliance-Baseline**, requires a minimum OS version and a password, and marks a failing device noncompliant immediately. I set the minimum OS version to **10.0.30000.0 (1)**, deliberately higher than CLOUD01's build (10.0.26300), so the device would fail and I could practise troubleshooting it. It is assigned to **All devices (2)**.
+
+### Step 12: The device goes non-compliant
+
+<p align="center">
+<img src="images/M365-17-device-not-compliant.png" alt="Intune device overview: CLOUD01 Not compliant"/>
+</p>
+
+After the device synced, its Intune overview shows **Not compliant** (boxed).
+
+<p align="center">
+<img src="images/M365-18-failing-setting.png" alt="Win-Compliance-Baseline policy setting compliance: Minimum OS version Not compliant, password Compliant"/>
+</p>
+
+Opening Device compliance › Win-Compliance-Baseline shows exactly which setting failed: **Minimum OS version** (boxed). The password setting passes. This is the first thing to check on a non-compliant device: find the failing setting before changing anything.
 
 ---
 
