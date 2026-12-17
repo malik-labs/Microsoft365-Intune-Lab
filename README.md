@@ -243,7 +243,7 @@ Cloud tickets, written up in the same format as my [Active Directory tickets](ht
 
 <h2>Next Steps</h2>
 
-Not done yet, so not claimed anywhere above:
+Not done yet:
 
 - **Entra Connect:** sync users from my on-prem AD (`corp.local`) into this tenant, so the lab becomes hybrid
 - **Windows Autopilot:** register CLOUD01's hardware hash so a reset device sets itself up
