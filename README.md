@@ -36,7 +36,7 @@ My [Active Directory Home Lab](https://github.com/malik-labs/ActiveDirectoryLab)
 
 1. [Tenant and users](#part-1-tenant-and-users) (Steps 1–4)
 2. [Sign-in and enrolment settings](#part-2-sign-in-and-enrolment-settings) (Steps 5–7)
-3. The Windows 11 device: Entra join and Intune enrolment *(being written up)*
+3. [The Windows 11 device: Entra join and Intune enrolment](#part-3-the-windows-11-device-cloud01) (Steps 8–10)
 4. Compliance policy: non-compliant to compliant *(being written up)*
 
 ---
@@ -118,6 +118,38 @@ Entra › Authentication methods › Policies › **Temporary Access Pass**: ena
 </p>
 
 Intune › Devices › Enrollment › Windows › Automatic Enrollment: **MDM user scope = All**. With this set, when a licensed user joins a Windows device to Entra ID, the device is enrolled in Intune automatically, with no extra step on the device. In a real company you would often pilot with **Some** (a test group) before switching to All.
+
+---
+
+## Part 3: The Windows 11 device (CLOUD01)
+
+### Step 8: Build CLOUD01 with a virtual TPM
+
+<p align="center">
+<img src="images/M365-10-vm-virtual-tpm.png" alt="VMware New Virtual Machine Wizard: encrypt only the files needed to support a virtual TPM"/>
+</p>
+
+Windows 11 needs a TPM, so I created a new VMware VM (Windows 11 x64) with a **virtual TPM**. VMware has to encrypt the TPM's files with a password, and I chose to encrypt **only the files needed for the TPM** (boxed) instead of the whole VM, which keeps it quick. Without that password the VM can't start, so I let VMware remember it in Credential Manager. I installed the Windows 11 Enterprise evaluation and put the VM on VMware's NAT network, so it can reach Microsoft's cloud. I set it up with a local account first, so I could do the Entra join as its own step.
+
+### Step 9: Join CLOUD01 to Entra ID
+
+<p align="center">
+<img src="images/M365-11-join-entra-link.png" alt="Set up a work or school account: Join this device to Microsoft Entra ID"/>
+</p>
+
+Settings › Accounts › Access work or school › **Connect**. Instead of typing an email (which only adds a work account to the PC), I chose **Join this device to Microsoft Entra ID** (boxed), so the organisation takes over management of the whole device.
+
+<p align="center">
+<img src="images/M365-12-confirm-organisation.png" alt="Make sure this is your organization: adminmaliklabs.onmicrosoft.com, leahgrant, Administrator"/>
+</p>
+
+I signed in as **Leah Grant**, and Windows asked me to confirm the organisation (boxed): the tenant domain and Leah's account. *User type: Administrator* means Leah becomes a local admin on this PC, which Entra join does by default for the person who joins the device.
+
+<p align="center">
+<img src="images/M365-13-connected-to-entra.png" alt="Access work or school: Connected by leahgrant, Connected to Malik Labs's Entra ID"/>
+</p>
+
+After **Join** and **Done**, Access work or school shows the PC is **connected to Malik Labs's Entra ID** (boxed).
 
 ---
 
