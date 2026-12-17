@@ -191,6 +191,28 @@ After the device synced, its Intune overview shows **Not compliant** (boxed).
 
 Opening Device compliance › Win-Compliance-Baseline shows exactly which setting failed: **Minimum OS version** (boxed). The password setting passes. This is the first thing to check on a non-compliant device: find the failing setting before changing anything.
 
+### Step 13: Fix the policy and sync
+
+<p align="center">
+<img src="images/M365-19-policy-corrected.png" alt="Editing Win-Compliance-Baseline: minimum OS version changed to 10.0.22000.0"/>
+</p>
+
+I edited the policy (Properties › Compliance settings › Edit) and set the minimum OS version to **10.0.22000.0** (boxed), the first Windows 11 release, which CLOUD01 meets. In a real company the fix would normally be updating the device to meet the policy, not lowering the policy. I changed the policy here because I had set an impossible version on purpose.
+
+<p align="center">
+<img src="images/M365-20-sync-device.png" alt="Intune device overview: Sync CLOUD01? confirmation dialog"/>
+</p>
+
+Then I forced a check-in from Intune with **Sync**, instead of waiting for the device's next scheduled check-in.
+
+### Step 14: The device is compliant again
+
+<p align="center">
+<img src="images/M365-21-device-compliant.png" alt="Intune device overview: CLOUD01 Compliant, last check-in 07:13 PM"/>
+</p>
+
+CLOUD01 is back to **Compliant** (boxed), about 12 minutes after it showed non-compliant.
+
 ---
 
 <h2>Skills Demonstrated</h2>
@@ -201,6 +223,14 @@ Opening Device compliance › Win-Compliance-Baseline shows exactly which settin
 - Joining a Windows 11 device to Entra ID and checking it is managed by Intune
 - Creating an Intune compliance policy and troubleshooting a non-compliant device
 - Working cloud account tickets: an MFA reset for a new phone and a sign-in lockout
+
+<h2>What I Learned</h2>
+
+- **One licence, several tools:** Business Premium brings the Office apps, email, Entra ID P1 and Intune together, which is what a small company's helpdesk works with every day.
+- **Join once, managed automatically:** with automatic enrolment on, joining a PC to Entra ID also enrols it in Intune. There is no separate step for the user.
+- **"Not compliant" is a symptom, not the cause:** the per-setting view shows exactly which rule failed.
+- **Cloud changes aren't instant:** force a sync from Intune or the device, then give it a few minutes before troubleshooting further.
+- **Keep secrets out of tickets and screenshots:** temporary passwords and access codes go to the user by a separate channel.
 
 <h2>Helpdesk Tickets</h2>
 
