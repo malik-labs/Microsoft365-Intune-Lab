@@ -44,7 +44,7 @@ My [Active Directory Home Lab](https://github.com/malik-labs/ActiveDirectoryLab)
 <h2>Build Steps</h2>
 
 1. [Tenant and users](#part-1-tenant-and-users) (Steps 1–4)
-2. Sign-in and enrolment settings (Steps 5–7)
+2. [Sign-in and enrolment settings](#part-2-sign-in-and-enrolment-settings) (Steps 5–7)
 3. The Windows 11 device: Entra join and Intune enrolment *(being written up)*
 4. Compliance policy: non-compliant to compliant *(being written up)*
 
@@ -92,6 +92,42 @@ Users › Active users › **Add a user**.
 
 **Finish:** Nina is added to active users **(1)** with the licence assigned **(2)**. The temporary password is shown once on this screen (hidden here). In a real handover it goes to the user or their manager by a separate channel, never in the ticket.
 
+### Step 4: Add the other test users
+
+<p align="center">
+<img src="images/M365-06-active-users.png" alt="Active users: Leah Grant, Malik Labs, Nina Patel and Tom Reed, all with Microsoft 365 Business Premium"/>
+</p>
+
+I added **Tom Reed** and **Leah Grant** the same way. Active users now lists the admin and three test users, each with a Business Premium licence **(1)**. These are cloud-only accounts: they exist in Entra ID, not in my on-prem AD. I gave them different names from my AD lab users so they won't clash if I link the two directories later.
+
+---
+
+## Part 2: Sign-in and enrolment settings
+
+### Step 5: Check the tenant in Entra
+
+<p align="center">
+<img src="images/M365-07-entra-overview.png" alt="Microsoft Entra overview: 4 users, 0 devices, Entra Connect disabled, Entra ID Premium P1"/>
+</p>
+
+The **Microsoft Entra admin center** is where cloud identity is managed: sign-in, MFA, groups and devices. The overview shows the tenant's 4 users and no devices yet **(1)**. **Entra Connect is disabled (2)** because this tenant isn't linked to my on-prem AD, so every account here is cloud-only. The tenant has **Entra ID P1 (3)** from Business Premium, which is the plan needed for features like Conditional Access. *(The tenant ID and object ID in this screenshot are replaced with made-up values.)*
+
+### Step 6: Turn on the Temporary Access Pass
+
+<p align="center">
+<img src="images/M365-08-tap-enabled.png" alt="Entra Authentication methods: Temporary Access Pass enabled, targeted at All users"/>
+</p>
+
+Entra › Authentication methods › Policies › **Temporary Access Pass**: enabled **(1)** and targeted at all users **(2)**. A Temporary Access Pass is a time-limited passcode an admin issues so a user can sign in and set up MFA again, for example after getting a new phone. It is off by default, so I turned it on before working the MFA ticket.
+
+### Step 7: Turn on automatic Intune enrolment
+
+<p align="center">
+<img src="images/M365-09-mdm-user-scope.png" alt="Intune Devices > Enrollment: MDM user scope set to All"/>
+</p>
+
+Intune › Devices › Enrollment › Windows › Automatic Enrollment: **MDM user scope = All (1)**. With this set, when a licensed user joins a Windows device to Entra ID, the device is enrolled in Intune automatically, with no extra step on the device. In a real company you would often pilot with **Some** (a test group) before switching to All.
+
 ---
 
 <h2>Helpdesk Tickets</h2>
@@ -102,3 +138,11 @@ Cloud tickets, written up in the same format as my [Active Directory tickets](ht
 |---|---|---|
 | MFA reset: user has a new phone | Entra ID / MFA | 🔜 Coming soon |
 | Account blocked after repeated wrong passwords | Entra ID / Sign-in | 🔜 Coming soon |
+
+<h2>Next Steps</h2>
+
+Not done yet, so not claimed anywhere above:
+
+- **Entra Connect:** sync users from my on-prem AD (`corp.local`) into this tenant, so the lab becomes hybrid
+- **Windows Autopilot:** register CLOUD01's hardware hash so a reset device sets itself up
+- **Conditional Access:** require a compliant device before Office apps can be used
