@@ -8,15 +8,6 @@ My [Active Directory Home Lab](https://github.com/malik-labs/ActiveDirectoryLab)
 
 > All users, tickets and faults in this lab are simulated in my own trial tenant. Screenshots are cropped to the relevant window, and the numbered red markers show what each one proves. Passwords are hidden and IDs are replaced with made-up values before publishing.
 
-<h2>Skills Demonstrated</h2>
-
-- Setting up a Microsoft 365 tenant: creating users and assigning licences
-- Configuring Entra ID sign-in settings, including the Temporary Access Pass
-- Setting up automatic Intune enrolment for Windows devices
-- Joining a Windows 11 device to Entra ID and checking it is managed by Intune
-- Creating an Intune compliance policy and troubleshooting a non-compliant device
-- Working cloud account tickets: an MFA reset for a new phone and a sign-in lockout
-
 <h2>Environments and Technologies Used</h2>
 
 - Microsoft 365 Business Premium (trial), which includes Entra ID P1 and Intune
@@ -58,7 +49,7 @@ My [Active Directory Home Lab](https://github.com/malik-labs/ActiveDirectoryLab)
 <img src="images/M365-01-admin-center-home.png" alt="Microsoft 365 admin center home for the Malik Labs tenant, with only the admin account listed"/>
 </p>
 
-After signing up for the Business Premium trial, the **Microsoft 365 admin center** opens on a new tenant called **Malik Labs**. The only account is the admin I created during sign-up **(1)**, which already holds a Business Premium licence. Everything else in this lab is added from here.
+After signing up for the Business Premium trial, the **Microsoft 365 admin center** opens on a new tenant called **Malik Labs**. The only account is the admin I created during sign-up (arrow), which already holds a Business Premium licence. Everything else in this lab is added from here.
 
 *Not shown: straight after sign-up I turned off recurring billing, so the trial expires at the end of the month instead of converting to a paid plan.*
 
@@ -68,7 +59,7 @@ After signing up for the Business Premium trial, the **Microsoft 365 admin cente
 <img src="images/M365-02-licences-before.png" alt="Billing > Licenses: Microsoft 365 Business Premium, 1 of 25 assigned"/>
 </p>
 
-Billing › Licenses shows **1/25 assigned (1)**: the subscription has 25 licences **(2)** and only the admin uses one so far. Business Premium is a common plan for small businesses because it bundles the Office apps, Exchange email, **Entra ID P1** and **Intune** in one licence, which is why I chose it for this lab.
+Billing › Licenses shows **1/25 assigned**: the subscription has 25 licences and only the admin uses one so far. Business Premium is a common plan for small businesses because it bundles the Office apps, Exchange email, **Entra ID P1** and **Intune** in one licence, which is why I chose it for this lab.
 
 ### Step 3: Create a user: Nina Patel
 
@@ -78,19 +69,19 @@ Users › Active users › **Add a user**.
 <img src="images/M365-03-new-user-basics.png" alt="Add a user, basics: Nina Patel, username ninapatel, require password change at first sign-in ticked"/>
 </p>
 
-**Basics:** first, last and display name, and the username `ninapatel@adminmaliklabs.onmicrosoft.com` **(1)**. I let Microsoft 365 create the password and ticked **Require this user to change their password when they first sign in (2)**, so only Nina ends up knowing her own password.
+**Basics:** first, last and display name, and the username `ninapatel@adminmaliklabs.onmicrosoft.com`. I let Microsoft 365 create the password and ticked **Require this user to change their password when they first sign in**, so only Nina ends up knowing her own password.
 
 <p align="center">
 <img src="images/M365-04-assign-licence.png" alt="Add a user, product licences: location United Kingdom, Microsoft 365 Business Premium selected"/>
 </p>
 
-**Licences:** set the location to United Kingdom (a location is required before a licence can be assigned) and gave her **Microsoft 365 Business Premium (1)**. Without a licence she would have no mailbox, Teams or Office apps.
+**Licences:** set the location to United Kingdom (a location is required before a licence can be assigned) and gave her **Microsoft 365 Business Premium**. Without a licence she would have no mailbox, Teams or Office apps.
 
 <p align="center">
 <img src="images/M365-05-user-added.png" alt="Nina Patel added to active users, licence assigned: Microsoft 365 Business Premium"/>
 </p>
 
-**Finish:** Nina is added to active users **(1)** with the licence assigned **(2)**. The temporary password is shown once on this screen (hidden here). In a real handover it goes to the user or their manager by a separate channel, never in the ticket.
+**Finish:** Nina is added to active users with the **Business Premium licence assigned** (boxed). The temporary password is shown once on this screen (hidden here). In a real handover it goes to the user or their manager by a separate channel, never in the ticket.
 
 ### Step 4: Add the other test users
 
@@ -98,7 +89,7 @@ Users › Active users › **Add a user**.
 <img src="images/M365-06-active-users.png" alt="Active users: Leah Grant, Malik Labs, Nina Patel and Tom Reed, all with Microsoft 365 Business Premium"/>
 </p>
 
-I added **Tom Reed** and **Leah Grant** the same way. Active users now lists the admin and three test users, each with a Business Premium licence **(1)**. These are cloud-only accounts: they exist in Entra ID, not in my on-prem AD. I gave them different names from my AD lab users so they won't clash if I link the two directories later.
+I added **Tom Reed** and **Leah Grant** the same way. Active users now lists the admin and three test users, each with a Business Premium licence. These are cloud-only accounts: they exist in Entra ID, not in my on-prem AD. I gave them different names from my AD lab users so they won't clash if I link the two directories later.
 
 ---
 
@@ -126,9 +117,18 @@ Entra › Authentication methods › Policies › **Temporary Access Pass**: ena
 <img src="images/M365-09-mdm-user-scope.png" alt="Intune Devices > Enrollment: MDM user scope set to All"/>
 </p>
 
-Intune › Devices › Enrollment › Windows › Automatic Enrollment: **MDM user scope = All (1)**. With this set, when a licensed user joins a Windows device to Entra ID, the device is enrolled in Intune automatically, with no extra step on the device. In a real company you would often pilot with **Some** (a test group) before switching to All.
+Intune › Devices › Enrollment › Windows › Automatic Enrollment: **MDM user scope = All**. With this set, when a licensed user joins a Windows device to Entra ID, the device is enrolled in Intune automatically, with no extra step on the device. In a real company you would often pilot with **Some** (a test group) before switching to All.
 
 ---
+
+<h2>Skills Demonstrated</h2>
+
+- Setting up a Microsoft 365 tenant: creating users and assigning licences
+- Configuring Entra ID sign-in settings, including the Temporary Access Pass
+- Setting up automatic Intune enrolment for Windows devices
+- Joining a Windows 11 device to Entra ID and checking it is managed by Intune
+- Creating an Intune compliance policy and troubleshooting a non-compliant device
+- Working cloud account tickets: an MFA reset for a new phone and a sign-in lockout
 
 <h2>Helpdesk Tickets</h2>
 
