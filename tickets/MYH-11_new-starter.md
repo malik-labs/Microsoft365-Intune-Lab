@@ -38,3 +38,25 @@ This ticket covers the account, the licence and the Sales group. The request als
 <img src="../images/MYH-11/T11d-user-added.png" alt="Omar Khan added to active users, licence assigned"/>
 <br/><sub>User added</sub>
 </p>
+
+**4. Add him to the Sales group.** Microsoft Entra admin center › Groups › **New group**: a **Security** group called **Sales-Cloud (1)**, with Omar added as a member **(2)**. I named it Sales-Cloud so it is clearly separate from the Sales-Team group in my on-prem AD.
+
+<p align="center">
+<img src="../images/MYH-11/T11e-add-to-sales-cloud.png" alt="Entra New Group: Security group Sales-Cloud, Omar Khan selected as member"/>
+<br/><sub>New security group with Omar as a member</sub>
+</p>
+
+The group overview shows a cloud security group with **1 member** (boxed). *(The group's object ID in this screenshot is replaced with a made-up value.)*
+
+<p align="center">
+<img src="../images/MYH-11/T11f-sales-cloud-group.png" alt="Sales-Cloud group overview: Assigned, Cloud, Security, 1 member"/>
+<br/><sub>Sales-Cloud group</sub>
+</p>
+
+## Verification
+Signed in as Omar in a private browser window. His My Account page loads with his name and work address (boxed), so the account and licence work. *(The forced password change at first sign-in isn't screenshotted.)*
+
+<p align="center">
+<img src="../images/MYH-11/T11g-omar-signed-in.png" alt="My Account personal info page signed in as Omar Khan"/>
+<br/><sub>Omar signed in</sub>
+</p>
