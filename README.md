@@ -32,6 +32,18 @@ My [Active Directory Home Lab](https://github.com/malik-labs/ActiveDirectoryLab)
 | **Device** | CLOUD01: Windows 11 Enterprise VM with a virtual TPM, on VMware NAT for internet access. Entra joined and managed by Intune, primary user Leah Grant |
 | **Link to on-prem AD** | Not connected yet (Entra Connect is a next step) |
 
+<h2>Helpdesk Tickets</h2>
+
+Simulated cloud tickets worked in this tenant and logged in Jira Service Management, written up in the same format as my [Active Directory tickets](https://github.com/malik-labs/ActiveDirectoryLab#helpdesk-tickets): report, diagnosis, fix, verification and what I learned.
+
+| Ticket | Scenario | Category | Write-up |
+|---|---|---|---|
+| MYH-9 | MFA reset: user has a new phone | Entra ID / MFA | [View](tickets/MYH-9_mfa-reset-new-phone.md) |
+| MYH-11 | New starter: account, licence and Sales group | Microsoft 365 / Entra ID | [View](tickets/MYH-11_new-starter.md) |
+| — | Account blocked after repeated wrong passwords | Entra ID / Sign-in | 🔜 Coming soon |
+
+---
+
 <h2>Build Steps</h2>
 
 1. [Tenant and users](#part-1-tenant-and-users) (Steps 1–4)
@@ -231,16 +243,6 @@ CLOUD01 is back to **Compliant** (boxed), about 12 minutes after it showed non-c
 - **"Not compliant" is a symptom, not the cause:** the per-setting view shows exactly which rule failed.
 - **Cloud changes aren't instant:** force a sync from Intune or the device, then give it a few minutes before troubleshooting further.
 - **Keep secrets out of tickets and screenshots:** temporary passwords and access codes go to the user by a separate channel.
-
-<h2>Helpdesk Tickets</h2>
-
-Cloud tickets, written up in the same format as my [Active Directory tickets](https://github.com/malik-labs/ActiveDirectoryLab#helpdesk-tickets).
-
-| Scenario | Category | Write-up |
-|---|---|---|
-| MFA reset: user has a new phone (MYH-9) | Entra ID / MFA | [View](tickets/MYH-9_mfa-reset-new-phone.md) |
-| Account blocked after repeated wrong passwords | Entra ID / Sign-in | 🔜 Coming soon |
-| New starter: account, licence and Sales group (MYH-11) | Microsoft 365 / Entra ID | [View](tickets/MYH-11_new-starter.md) |
 
 <h2>Next Steps</h2>
 
