@@ -52,3 +52,33 @@ The password is fine. The problem is the second factor: the only MFA method she 
 <img src="../images/MYH-9/T09f-mfa-re-registered.png" alt="Nina's Security info after: password and Microsoft Authenticator re-registered"/>
 <br/><sub>Authenticator registered on the new phone</sub>
 </p>
+
+## Verification
+Back in Entra, Nina's authentication methods show **Microsoft Authenticator as usable**, last used 16 Dec 2026 **(1)**, and the Temporary Access Pass as **non-usable: one time used (2)**. So the new phone works and the pass can't be used again.
+
+<p align="center">
+<img src="../images/MYH-9/T09g-entra-methods-after.png" alt="Entra Authentication methods: Microsoft Authenticator usable, Temporary Access Pass one time used"/>
+<br/><sub>Admin view after the fix</sub>
+</p>
+
+## Resolution
+Closed as Resolved / Done (boxed) with an internal note.
+
+<p align="center">
+<img src="../images/MYH-9/T09h-resolved-note.png" alt="MYH-9 resolved, with internal note"/>
+<br/><sub>Resolved ticket</sub>
+</p>
+
+> **Internal note:** Nina reported she'd lost access to her old phone and couldn't approve MFA prompts. Called her back on her registered number to confirm identity. Removed the old Authenticator method in Entra, revoked her MFA sessions and issued a one-time Temporary Access Pass. Nina signed in with the TAP and registered Authenticator on her new phone. Confirmed sign-in works and Security info shows the new method. Advised her to keep Authenticator backup turned on. Closing. 20 mins.
+
+## What I learned
+- **Verify identity before touching MFA.** An MFA reset hands over the account, so it is a favourite trick of attackers.
+- **Remove the old method and revoke sessions,** so a lost or stolen phone can't keep approving sign-ins.
+- **A Temporary Access Pass is short-lived and one-time,** and it goes to the user by a separate channel, never in the ticket.
+- **Check both sides:** the user's Security info, and the admin view in Entra, where the pass shows as used.
+
+---
+
+<p align="center">
+<a href="../README.md#helpdesk-tickets">All tickets</a> &nbsp;·&nbsp; <a href="MYH-11_new-starter.md">MYH-11: New starter →</a>
+</p>

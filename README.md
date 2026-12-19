@@ -238,7 +238,7 @@ Cloud tickets, written up in the same format as my [Active Directory tickets](ht
 
 | Scenario | Category | Write-up |
 |---|---|---|
-| MFA reset: user has a new phone | Entra ID / MFA | 🔜 Coming soon |
+| MFA reset: user has a new phone (MYH-9) | Entra ID / MFA | [View](tickets/MYH-9_mfa-reset-new-phone.md) |
 | Account blocked after repeated wrong passwords | Entra ID / Sign-in | 🔜 Coming soon |
 | New starter: account, licence and Sales group (MYH-11) | Microsoft 365 / Entra ID | [View](tickets/MYH-11_new-starter.md) |
 
