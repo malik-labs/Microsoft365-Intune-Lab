@@ -60,3 +60,22 @@ Signed in as Omar in a private browser window. His My Account page loads with hi
 <img src="../images/MYH-11/T11g-omar-signed-in.png" alt="My Account personal info page signed in as Omar Khan"/>
 <br/><sub>Omar signed in</sub>
 </p>
+
+## Resolution
+Work logged in an internal note: user created with a licence and temporary password, added to Sales-Cloud, sign-in tested. Time taken: 12 minutes.
+
+<p align="center">
+<img src="../images/MYH-11/T11h-internal-note.png" alt="Internal note on MYH-11"/>
+<br/><sub>Internal note</sub>
+</p>
+
+## What I learned
+- The checklist is the same as an on-prem new starter: account, temporary password with a forced change, the right group, then test. The cloud adds one step: **a licence**, without which there is no mailbox or Teams.
+- A licence can't be assigned until the user has a location set.
+- Read the whole request and split it up. The shared mailbox and the laptop are separate pieces of work with their own owners and timescales.
+
+---
+
+<p align="center">
+<a href="../README.md#helpdesk-tickets">All tickets</a>
+</p>

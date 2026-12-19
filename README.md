@@ -222,7 +222,7 @@ CLOUD01 is back to **Compliant** (boxed), about 12 minutes after it showed non-c
 - Setting up automatic Intune enrolment for Windows devices
 - Joining a Windows 11 device to Entra ID and checking it is managed by Intune
 - Creating an Intune compliance policy and troubleshooting a non-compliant device
-- Working cloud account tickets: an MFA reset for a new phone and a sign-in lockout
+- Working cloud account tickets: a new starter, an MFA reset for a new phone and a sign-in lockout
 
 <h2>What I Learned</h2>
 
@@ -240,6 +240,7 @@ Cloud tickets, written up in the same format as my [Active Directory tickets](ht
 |---|---|---|
 | MFA reset: user has a new phone | Entra ID / MFA | 🔜 Coming soon |
 | Account blocked after repeated wrong passwords | Entra ID / Sign-in | 🔜 Coming soon |
+| New starter: account, licence and Sales group (MYH-11) | Microsoft 365 / Entra ID | [View](tickets/MYH-11_new-starter.md) |
 
 <h2>Next Steps</h2>
 
