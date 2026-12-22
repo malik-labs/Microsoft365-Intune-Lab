@@ -28,7 +28,7 @@ My [Active Directory Home Lab](https://github.com/malik-labs/ActiveDirectoryLab)
 | **Tenant** | Malik Labs |
 | **Domain** | `adminmaliklabs.onmicrosoft.com` |
 | **Licence** | Microsoft 365 Business Premium, 25 licences (trial) |
-| **Users** | Admin account plus three cloud-only test users: Nina Patel, Tom Reed and Leah Grant |
+| **Users** | Admin account plus four cloud-only test users: Nina Patel, Tom Reed, Leah Grant and Omar Khan (added in [MYH-11](tickets/MYH-11_new-starter.md)) |
 | **Device** | CLOUD01: Windows 11 Enterprise VM with a virtual TPM, on VMware NAT for internet access. Entra joined and managed by Intune, primary user Leah Grant |
 | **Link to on-prem AD** | Not connected yet (Entra Connect is a next step) |
 
