@@ -80,5 +80,5 @@ Closed as Resolved / Done (boxed) with an internal note.
 ---
 
 <p align="center">
-<a href="../README.md#helpdesk-tickets">All tickets</a> &nbsp;·&nbsp; <a href="MYH-11_new-starter.md">MYH-11: New starter →</a>
+<a href="../README.md#helpdesk-tickets">All tickets</a> &nbsp;·&nbsp; <a href="MYH-10_account-lockout.md">MYH-10: Account lockout →</a>
 </p>

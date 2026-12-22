@@ -77,5 +77,5 @@ Work logged in an internal note: user created with a licence and temporary passw
 ---
 
 <p align="center">
-<a href="../README.md#helpdesk-tickets">All tickets</a>
+<a href="MYH-10_account-lockout.md">← MYH-10: Account lockout</a> &nbsp;·&nbsp; <a href="../README.md#helpdesk-tickets">All tickets</a>
 </p>

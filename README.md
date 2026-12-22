@@ -39,8 +39,8 @@ Simulated cloud tickets worked in this tenant and logged in Jira Service Managem
 | Ticket | Scenario | Category | Write-up |
 |---|---|---|---|
 | MYH-9 | MFA reset: user has a new phone | Entra ID / MFA | [View](tickets/MYH-9_mfa-reset-new-phone.md) |
+| MYH-10 | Account locked after repeated wrong passwords | Entra ID / Sign-in | [View](tickets/MYH-10_account-lockout.md) |
 | MYH-11 | New starter: account, licence and Sales group | Microsoft 365 / Entra ID | [View](tickets/MYH-11_new-starter.md) |
-| — | Account blocked after repeated wrong passwords | Entra ID / Sign-in | 🔜 Coming soon |
 
 ---
 

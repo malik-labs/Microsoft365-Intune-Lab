@@ -64,3 +64,31 @@ He then reaches his account (boxed).
 <img src="../images/MYH-10/T10g-tom-signed-in.png" alt="My Account: Welcome back, Tom Reed"/>
 <br/><sub>Tom signed in</sub>
 </p>
+
+## Verification
+Back in the sign-in logs, the newest sign-in for Tom **(1)** shows **Status: Success (2)**, after the run of failures.
+
+<p align="center">
+<img src="../images/MYH-10/T10h-signin-log-success.png" alt="Sign-in log: newest sign-in for Tom Reed, status Success"/>
+<br/><sub>Successful sign-in after the fix</sub>
+</p>
+
+## Resolution
+Closed as Resolved / Done (boxed). I replied to Tom to say the password had been reset and the temporary one would come by phone, and logged an internal note: identity verified, sign-in logs checked, account confirmed not disabled, password reset with a change required at next sign-in, Tom signed in successfully. Time taken: 19 minutes.
+
+<p align="center">
+<img src="../images/MYH-10/T10i-resolved-note.png" alt="MYH-10 resolved, with internal note and reply to the user"/>
+<br/><sub>Resolved ticket</sub>
+</p>
+
+## What I learned
+- **The sign-in logs tell the story.** Error 50126 means a wrong password, and 50053 means smart lockout kicked in. That tells you what happened before you touch anything.
+- **Locked out and disabled are different.** A lockout comes from failed attempts and clears by itself. A disabled account (Block sign-in) is an admin decision. Check which one it is.
+- **Fix the cause, not the symptom.** Waiting for the lockout to lift wouldn't help someone who has forgotten their password.
+- **This is the cloud version of my on-prem [MYH-6](https://github.com/malik-labs/ActiveDirectoryLab/blob/main/tickets/MYH-6_account-lockout.md).** On-prem, AD's lockout policy locks the account and I unlocked it in ADUC. In Entra, smart lockout handles it automatically and the fix is a password reset.
+
+---
+
+<p align="center">
+<a href="MYH-9_mfa-reset-new-phone.md">← MYH-9: MFA reset</a> &nbsp;·&nbsp; <a href="../README.md#helpdesk-tickets">All tickets</a> &nbsp;·&nbsp; <a href="MYH-11_new-starter.md">MYH-11: New starter →</a>
+</p>
