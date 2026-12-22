@@ -40,3 +40,27 @@ After several more attempts the error changes to **50053**: *the account is lock
 
 ## Cause
 Repeated wrong passwords triggered **Entra smart lockout**. Smart lockout blocks sign-in for a short time and then lifts by itself, so the lockout is only the symptom. The real problem is that Tom has forgotten his password, so waiting would only lock him out again.
+
+## Fix
+**1. Check the account isn't disabled.** Tom's user page shows **Account status: Enabled (1)**, so the account hasn't been blocked by an admin. It is a lockout, not a disabled account.
+
+**2. Reset the password.** On the same page, **Reset password**: Entra creates a temporary password that must be changed at the next sign-in. **Password has been reset (2)**. The temporary password goes to Tom by phone, never in the ticket. *(The temporary password and the user's object ID are hidden or replaced in this screenshot.)*
+
+<p align="center">
+<img src="../images/MYH-10/T10e-password-reset.png" alt="Entra user page for Tom Reed: account enabled, Reset password panel showing Password has been reset"/>
+<br/><sub>Account enabled, password reset</sub>
+</p>
+
+**3. Tom signs in with the temporary password** and is made to set a new one straight away.
+
+<p align="center">
+<img src="../images/MYH-10/T10f-forced-password-change.png" alt="Update your password: forced change at first sign-in"/>
+<br/><sub>Forced password change</sub>
+</p>
+
+He then reaches his account (boxed).
+
+<p align="center">
+<img src="../images/MYH-10/T10g-tom-signed-in.png" alt="My Account: Welcome back, Tom Reed"/>
+<br/><sub>Tom signed in</sub>
+</p>
